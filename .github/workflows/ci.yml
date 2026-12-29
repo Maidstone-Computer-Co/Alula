@@ -40,6 +40,18 @@ jobs:
       - name: Test
         run: go test ./...
 
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+
+      - name: Check for known vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
   release:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
