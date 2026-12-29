@@ -92,6 +92,20 @@ signature. The key ID is a truncated SHA-256 of the public key.
   manages only CI notes (`refs/notes/alula-ci`) and environment refs
   (`refs/alula/environments/*`).
 
+## Releases
+
+Every push to `main` that passes CI runs
+[semantic-release](https://semantic-release.gitbook.io), which picks the next
+version from the commit messages, updates `CHANGELOG.md`, and publishes a tag
+and GitHub release:
+
+| Commit message | Release |
+| --- | --- |
+| `fix: ...` or `perf: ...` | patch |
+| `feat: ...` | minor |
+| `feat!: ...`, or any type with a `BREAKING CHANGE: ...` footer | major |
+
+Other types, such as `docs:` and `chore:`, don't trigger a release.
 
 ## Name
 Alula - the small tuft of feathers on the leading edge of a bird's wing that acts like a slat, preventing stall during slow, precise flight; it's the part that lets a bird keep control right when it matters, which is a decent metaphor for a CI/evidence gate deciding whether something's cleared to fly. More whimsical alternative: Pinion - the flight feather that actually provides lift/thrust, i.e. the working part of the wing.

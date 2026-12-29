@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"runtime/debug"
 	"strings"
 	"syscall"
 	"time"
@@ -14,7 +15,12 @@ import (
 	"github.com/Maidstone-Computer-Co/alula/internal/alula"
 )
 
-var version = "dev"
+func version() string {
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" {
+		return info.Main.Version
+	}
+	return "(devel)"
+}
 
 func main() {
 	if err := run(os.Args[1:]); err != nil {
@@ -34,7 +40,7 @@ func run(args []string) error {
 		usage()
 		return nil
 	case "version", "--version":
-		fmt.Println(version)
+		fmt.Println(version())
 		return nil
 	case "init":
 		return repo.Init()
